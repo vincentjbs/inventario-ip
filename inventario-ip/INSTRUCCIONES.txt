@@ -1,0 +1,102 @@
+╔══════════════════════════════════════════════════════════════╗
+║       IP CONTROL — Instrucciones de instalación             ║
+╚══════════════════════════════════════════════════════════════╝
+
+ARCHIVOS INCLUIDOS
+──────────────────
+  server.py        ← Servidor web (Python + Flask + SQLite)
+  index.html       ← Interfaz de usuario (navegador web)
+  requirements.txt ← Dependencias Python
+  INSTRUCCIONES.txt ← Este archivo
+
+REQUISITOS PREVIOS
+──────────────────
+  • Python 3.8 o superior instalado
+    Verificar: abrir CMD y escribir:  python --version
+    Descargar en: https://www.python.org/downloads/
+    (marcar ✓ "Add Python to PATH" durante la instalación)
+
+INSTALACIÓN — Solo la primera vez
+───────────────────────────────────
+  1. Colocar los 3 archivos (server.py, index.html, requirements.txt)
+     en una misma carpeta, por ejemplo:
+       C:\inventario-ip\
+
+  2. Abrir el Símbolo del sistema (CMD) como administrador
+
+  3. Navegar a la carpeta:
+       cd C:\inventario-ip
+
+  4. Instalar Flask:
+       pip install flask
+
+INICIAR EL SERVIDOR
+────────────────────
+  1. Abrir CMD y navegar a la carpeta:
+       cd C:\inventario-ip
+
+  2. Ejecutar:
+       python server.py
+
+  3. Verás algo así:
+       ══════════════════════════════════════════════════════
+         📋  IP CONTROL — Servidor iniciado correctamente
+       ══════════════════════════════════════════════════════
+         Acceso local  →  http://localhost:5000
+         Acceso en red →  http://192.168.1.15:5000   ← ESTA IP
+       ══════════════════════════════════════════════════════
+
+  4. Abrir el navegador y entrar a:
+       http://localhost:5000          (desde la misma PC)
+       http://192.168.X.X:5000        (desde otras PCs de la red)
+
+ACCESO DESDE OTRAS COMPUTADORAS EN LA RED
+──────────────────────────────────────────
+  • La dirección "Acceso en red" que muestra el servidor al
+    iniciar es la que deben usar los demás equipos.
+  • Ejemplo: http://192.168.1.15:5000
+  • Solo ingresar esa dirección en el navegador (Chrome, Edge, Firefox)
+  • No es necesario instalar nada en las otras computadoras.
+
+  ⚠ Si no conectan desde otras PCs, puede ser el Firewall de Windows:
+    Panel de control → Firewall de Windows Defender
+    → Permitir una aplicación → Agregar puerto 5000 TCP
+
+CREDENCIALES INICIALES
+───────────────────────
+  Usuario: admin       Contraseña: Admin123!    (Rol: Administrador)
+  Usuario: consulta    Contraseña: Consulta123  (Rol: Solo lectura)
+
+  Cambia las contraseñas desde la sección "Mi Perfil" una vez
+  que hayas iniciado sesión.
+
+BASE DE DATOS
+─────────────
+  • Se crea automáticamente como "inventario.db" en la misma carpeta.
+  • Es un archivo SQLite — no necesita instalación de servidor de BD.
+  • Para hacer respaldo: copiar el archivo inventario.db.
+  • Los datos NO se pierden al cerrar el servidor.
+
+DETENER EL SERVIDOR
+────────────────────
+  Presionar Ctrl + C en la ventana del CMD donde corre el servidor.
+
+CREAR ACCESO DIRECTO (opcional)
+────────────────────────────────
+  Para no abrir CMD cada vez, crear un archivo "iniciar.bat"
+  en la misma carpeta con el siguiente contenido:
+
+    @echo off
+    cd /d "%~dp0"
+    echo Iniciando IP Control...
+    python server.py
+    pause
+
+  Doble clic en iniciar.bat para arrancar el servidor directamente.
+
+SOPORTE
+────────
+  Para cambiar el puerto (si el 5000 está ocupado), editar server.py
+  y cambiar la línea:  PORT = 5000  por el número deseado.
+
+══════════════════════════════════════════════════════════════
